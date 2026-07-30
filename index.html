@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Social Media Workshop — Harper Ellis</title>
+<meta name="description" content="A 2-day, hands-on workshop for stylists who are done guessing what to post and ready to build a system that actually books clients. Nov 2–3, 2026 · Fort Smith, AR + Virtual.">
+<style>
+  :root{
+    /* light theme (default) */
+    --ground:#FBF9F6;
+    --surface:#F4ECE7;
+    --surface-2:#EFE3DE;
+    --ink:#211C1A;
+    --muted:#7C726B;
+    --line:#E4D9D1;
+    --accent:#7A2E3E;
+    --accent-ink:#FBF9F6;
+    --accent-soft:#EADCDA;
+    --good:#5C6E52;
+
+    --font-display:"Hoefler Text","Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,"Times New Roman",serif;
+    --font-body:"Helvetica Neue",Helvetica,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+
+    --wrap:1120px;
+    --gutter:clamp(1.25rem,5vw,4rem);
+    --radius:2px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --ground:#181310;
+      --surface:#221A16;
+      --surface-2:#2A201B;
+      --ink:#F2EAE4;
+      --muted:#AA9D93;
+      --line:#372B25;
+      --accent:#CE8092;
+      --accent-ink:#181310;
+      --accent-soft:#33221F;
+      --good:#9FB08F;
+    }
+  }
+  :root[data-theme="light"]{
+    --ground:#FBF9F6;--surface:#F4ECE7;--surface-2:#EFE3DE;--ink:#211C1A;--muted:#7C726B;
+    --line:#E4D9D1;--accent:#7A2E3E;--accent-ink:#FBF9F6;--accent-soft:#EADCDA;--good:#5C6E52;
+  }
+  :root[data-theme="dark"]{
+    --ground:#181310;--surface:#221A16;--surface-2:#2A201B;--ink:#F2EAE4;--muted:#AA9D93;
+    --line:#372B25;--accent:#CE8092;--accent-ink:#181310;--accent-soft:#33221F;--good:#9FB08F;
+  }
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{
+    margin:0;background:var(--ground);color:var(--ink);
+    font-family:var(--font-body);font-size:clamp(1.02rem,1.6vw,1.12rem);
+    line-height:1.62;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--accent);color:var(--accent-ink)}
+
+  .wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}
+  .narrow{max-width:760px}
+
+  h1,h2,h3{font-family:var(--font-display);font-weight:400;line-height:1.06;text-wrap:balance;letter-spacing:-.01em}
+  h1{font-size:clamp(2.6rem,6.2vw,5.1rem)}
+  h2{font-size:clamp(1.95rem,4.2vw,3.1rem);letter-spacing:-.015em}
+  h3{font-size:clamp(1.25rem,2.4vw,1.55rem);line-height:1.18}
+  em{font-style:italic}
+  p{margin:0}
+  a{color:inherit}
+
+  .eyebrow{
+    font-family:var(--font-body);font-size:.72rem;font-weight:700;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--accent);margin:0;display:inline-flex;align-items:center;gap:.7rem;
+  }
+  .eyebrow::before{content:"";width:1.6rem;height:1px;background:var(--accent);opacity:.7}
+  .muted{color:var(--muted)}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+    font-family:var(--font-body);font-weight:700;font-size:.9rem;letter-spacing:.02em;
+    padding:.95em 1.6em;border-radius:var(--radius);border:1px solid var(--accent);
+    background:var(--accent);color:var(--accent-ink);cursor:pointer;text-decoration:none;
+    transition:transform .18s ease,box-shadow .25s ease,background .2s ease,color .2s ease;
+    box-shadow:0 1px 0 rgba(0,0,0,.04);
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -12px var(--accent)}
+  .btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .btn--ghost{background:transparent;color:var(--accent)}
+  .btn--ghost:hover{background:var(--accent);color:var(--accent-ink)}
+  .btn--lg{padding:1.1em 2em;font-size:1rem}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--ground) 88%,transparent);
+    backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid transparent;transition:border-color .3s ease;
+  }
+  header.scrolled{border-bottom-color:var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.85rem}
+  .brand{font-family:var(--font-display);font-size:1.15rem;letter-spacing:.02em;text-decoration:none;color:var(--ink);white-space:nowrap}
+  .brand span{color:var(--accent)}
+  .brand small{display:block;font-family:var(--font-body);font-size:.6rem;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin-top:.15rem}
+  .bar .btn{padding:.65em 1.15em;font-size:.8rem}
+  .theme-toggle{
+    background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:var(--radius);
+    width:2.3rem;height:2.3rem;display:grid;place-items:center;cursor:pointer;font-size:1rem;line-height:1;
+    transition:border-color .2s,color .2s;flex:none;
+  }
+  .theme-toggle:hover{border-color:var(--accent);color:var(--accent)}
+  .theme-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .header-actions{display:flex;align-items:center;gap:.7rem}
+
+  /* ---------- sections ---------- */
+  section{padding-block:clamp(3.6rem,8vw,7rem)}
+  .section-head{max-width:720px;margin-bottom:clamp(2rem,4vw,3.2rem)}
+  .section-head h2{margin:.9rem 0 0}
+  .lede{font-size:clamp(1.15rem,2.2vw,1.4rem);line-height:1.5;margin-top:1.1rem;color:var(--ink)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;padding-top:clamp(2.6rem,6vw,4.5rem);padding-bottom:clamp(3rem,7vw,6rem);overflow:hidden}
+  .hero::after{content:"";position:absolute;inset:auto -20% -40% auto;width:60vw;height:60vw;max-width:640px;max-height:640px;
+    background:radial-gradient(circle at center,var(--accent-soft),transparent 68%);opacity:.7;z-index:0;pointer-events:none}
+  .hero .wrap{position:relative;z-index:1}
+  .hero-grid{display:grid;grid-template-columns:1fr;gap:clamp(1.4rem,3vw,2rem);max-width:940px}
+  .hero h1{margin:1.2rem 0 0}
+  .hero h1 em{color:var(--accent)}
+  .hero .sub{font-size:clamp(1.15rem,2.3vw,1.45rem);line-height:1.5;color:var(--muted);max-width:60ch;margin-top:.4rem}
+  .hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.4rem;margin-top:.6rem}
+  .trust{
+    display:flex;flex-wrap:wrap;align-items:center;gap:.55rem .9rem;margin-top:1.6rem;
+    font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;
+    padding-top:1.4rem;border-top:1px solid var(--line);max-width:640px;
+  }
+  .trust b{color:var(--ink);font-weight:700}
+  .trust .dot{width:4px;height:4px;border-radius:50%;background:var(--accent);opacity:.6}
+  .tnum{font-variant-numeric:tabular-nums}
+
+  /* ---------- the wall (frustrations) ---------- */
+  .wall{background:var(--surface)}
+  .wall-list{display:grid;grid-template-columns:repeat(2,1fr);gap:0}
+  .pain{padding:1.6rem 0;border-top:1px solid var(--line)}
+  .pain:nth-child(-n+2){border-top:none}
+  .wall-list .pain:nth-child(odd){padding-right:clamp(1rem,3vw,2.6rem)}
+  .wall-list .pain:nth-child(even){padding-left:clamp(1rem,3vw,2.6rem);border-left:1px solid var(--line)}
+  .pain h3{font-family:var(--font-display);font-style:italic;font-size:1.28rem;color:var(--accent);margin:0 0 .5rem}
+  .pain p{color:var(--ink);font-size:1rem;line-height:1.55}
+
+  /* ---------- roots ---------- */
+  .roots-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2vw,1.5rem);margin-top:.5rem}
+  .root{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:clamp(1.4rem,2.5vw,2rem);position:relative;overflow:hidden;
+  }
+  .root::before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:var(--accent)}
+  .root .idx{font-family:var(--font-display);font-size:2.6rem;color:var(--accent);opacity:.35;line-height:1;font-variant-numeric:tabular-nums}
+  .root h3{margin:.6rem 0 .6rem}
+  .root p{color:var(--muted);font-size:1rem;line-height:1.55}
+  .roots-punch{margin-top:clamp(2.2rem,4vw,3.2rem);max-width:760px}
+  .roots-punch p{font-family:var(--font-display);font-size:clamp(1.45rem,3vw,2rem);line-height:1.3}
+  .roots-punch p + p{margin-top:1rem}
+  .roots-punch .kicker{font-family:var(--font-body);font-size:1.1rem;line-height:1.55;color:var(--muted);margin-top:1.2rem}
+  .u-accent{color:var(--accent);font-style:italic}
+
+  /* ---------- shift band ---------- */
+  .shift{background:var(--accent);color:var(--accent-ink)}
+  .shift .eyebrow{color:var(--accent-ink)}
+  .shift .eyebrow::before{background:var(--accent-ink)}
+  .shift-quote{font-family:var(--font-display);font-size:clamp(1.9rem,4.6vw,3.4rem);line-height:1.16;max-width:16ch;margin:1.2rem 0 0}
+  .shift-quote em{font-style:italic;opacity:.9}
+  .shift-body{max-width:62ch;margin-top:1.8rem;font-size:clamp(1.05rem,1.8vw,1.2rem);line-height:1.6;color:color-mix(in srgb,var(--accent-ink) 88%,transparent)}
+  .shift-body strong{color:var(--accent-ink)}
+  .shift-tag{margin-top:1.8rem;font-family:var(--font-display);font-style:italic;font-size:1.35rem}
+
+  /* ---------- outcomes ---------- */
+  .outcomes-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0}
+  .outcome{padding:clamp(1.5rem,3vw,2.1rem) 0;border-top:1px solid var(--line)}
+  .outcomes-grid .outcome:nth-child(-n+2){border-top:none}
+  .outcomes-grid .outcome:nth-child(odd){padding-right:clamp(1.2rem,3vw,3rem)}
+  .outcomes-grid .outcome:nth-child(even){padding-left:clamp(1.2rem,3vw,3rem);border-left:1px solid var(--line)}
+  .outcome .mark{color:var(--accent);font-family:var(--font-display);font-size:1.1rem;line-height:1}
+  .outcome h3{font-size:1.3rem;margin:.7rem 0 .6rem;letter-spacing:-.005em}
+  .outcome p{color:var(--muted);font-size:1rem;line-height:1.56}
+  .cats{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.9rem}
+  .cat{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);
+    border:1px solid var(--line);border-radius:100px;padding:.35em .8em;background:var(--ground)}
+
+  /* ---------- for / not for ---------- */
+  .fit{background:var(--surface)}
+  .fit-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,3vw,2.4rem)}
+  .fit-col{background:var(--ground);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1.5rem,3vw,2.2rem)}
+  .fit-col h3{font-size:1.15rem;font-family:var(--font-body);font-weight:800;letter-spacing:.02em;text-transform:uppercase;
+    display:flex;align-items:center;gap:.6rem;margin:0 0 1.2rem;font-size:.9rem}
+  .fit-col.yes h3{color:var(--good)}
+  .fit-col.no h3{color:var(--muted)}
+  .fit-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1rem}
+  .fit-col li{display:grid;grid-template-columns:1.4rem 1fr;gap:.6rem;font-size:1rem;line-height:1.5}
+  .fit-col li .ic{font-family:var(--font-display);font-size:1.2rem;line-height:1.3;text-align:center}
+  .fit-col.yes li .ic{color:var(--good)}
+  .fit-col.no li .ic{color:var(--muted)}
+  .fit-col.no li{color:var(--muted)}
+
+  /* ---------- offer / register ---------- */
+  .offer-card{
+    background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);
+    padding:clamp(1.6rem,4vw,3.2rem);position:relative;overflow:hidden;
+  }
+  .offer-top{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.6rem,4vw,3rem);align-items:start}
+  .offer-title{font-family:var(--font-display);font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1.08;margin:.7rem 0 0}
+  .offer-sub{color:var(--muted);margin-top:1rem;max-width:46ch}
+  .included{margin-top:1.8rem}
+  .included h4{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:0 0 .9rem;font-weight:700}
+  .included ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.8rem}
+  .included li{display:grid;grid-template-columns:1.3rem 1fr;gap:.6rem;font-size:1rem;line-height:1.45}
+  .included li .ic{color:var(--accent);font-family:var(--font-display)}
+
+  .spec{background:var(--ground);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1.3rem,2.5vw,1.8rem)}
+  .spec dl{margin:0;display:flex;flex-direction:column}
+  .spec .row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--line)}
+  .spec .row:last-of-type{border-bottom:none}
+  .spec dt{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .spec dd{margin:0;text-align:right;font-family:var(--font-display);font-size:1.15rem;line-height:1.2;font-variant-numeric:tabular-nums}
+  .spec dd small{display:block;font-family:var(--font-body);font-size:.78rem;color:var(--muted);letter-spacing:0;text-transform:none;margin-top:.2rem}
+  .spec .price{font-size:2.1rem;color:var(--accent)}
+  .spec .btn{width:100%;margin-top:1.3rem}
+  .spec .paynote{font-size:.78rem;color:var(--muted);text-align:center;margin-top:.8rem;line-height:1.4}
+
+  .scarcity{margin-top:clamp(1.6rem,3vw,2.2rem);border-top:1px solid var(--line);padding-top:1.6rem;
+    display:grid;grid-template-columns:auto 1fr;gap:1rem 1.2rem;align-items:start}
+  .scarcity .tag{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);
+    background:var(--accent);padding:.4em .8em;border-radius:100px;white-space:nowrap}
+  .scarcity p{font-size:.98rem;line-height:1.5;color:var(--muted)}
+  .scarcity p b{color:var(--ink)}
+
+  /* ---------- faq ---------- */
+  .faq-list{border-top:1px solid var(--line);max-width:840px}
+  details{border-bottom:1px solid var(--line)}
+  summary{
+    list-style:none;cursor:pointer;padding:1.25rem 2.5rem 1.25rem 0;position:relative;
+    font-family:var(--font-display);font-size:clamp(1.1rem,2vw,1.35rem);line-height:1.25;color:var(--ink);
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";position:absolute;right:.2rem;top:1.1rem;font-family:var(--font-body);font-size:1.5rem;
+    color:var(--accent);transition:transform .25s ease;line-height:1}
+  details[open] summary::after{transform:rotate(45deg)}
+  summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+  .faq-a{padding:0 2.5rem 1.4rem 0;color:var(--muted);font-size:1rem;line-height:1.6;max-width:70ch}
+
+  /* ---------- final cta ---------- */
+  .final{background:var(--surface);text-align:center}
+  .final .eyebrow{justify-content:center}
+  .final h2{margin:1rem auto 0;max-width:18ch}
+  .final p{color:var(--muted);max-width:52ch;margin:1.2rem auto 0;font-size:1.1rem}
+  .final .btn{margin-top:2rem}
+  .final .trust{justify-content:center;border:none;margin-top:1.6rem}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--ground);border-top:1px solid var(--line);padding-block:2.6rem}
+  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem}
+  .foot .brand small{letter-spacing:.28em}
+  .foot p{font-size:.82rem;color:var(--muted)}
+
+  /* ---------- reveal animation ---------- */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:820px){
+    .offer-top{grid-template-columns:1fr}
+  }
+  @media (max-width:680px){
+    .wall-list,.outcomes-grid,.roots-grid,.fit-grid{grid-template-columns:1fr}
+    .wall-list .pain,.outcomes-grid .outcome{padding-left:0!important;padding-right:0!important;border-left:none!important}
+    .wall-list .pain:nth-child(2),.outcomes-grid .outcome:nth-child(2){border-top:1px solid var(--line)}
+    .brand small{display:none}
+    .bar .btn .full{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header id="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#top">Harper <span>Ellis</span><small>Education</small></a>
+    <div class="header-actions">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light and dark theme" title="Toggle theme">☾</button>
+      <a class="btn" href="#register">Save My Spot<span class="full"> — Nov 2–3</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <p class="eyebrow">For stylists who know social media should be bringing them clients (and isn't)</p>
+        <h1>How to build a repeatable social media system that <em>books your chair</em></h1>
+        <p class="sub">A system that attracts your ideal clients, turns your everyday salon work into high-converting content, and gives you a clear plan for what to post every week.</p>
+        <div class="hero-cta">
+          <a class="btn btn--lg" href="#register">Save My Spot — Nov 2–3, 2026</a>
+          <a class="btn btn--ghost btn--lg" href="#included">See what's included</a>
+        </div>
+        <div class="trust">
+          <span><b>2-Day Workshop</b></span><span class="dot"></span>
+          <span>Fort Smith, AR <b>+ Virtual Option</b></span><span class="dot"></span>
+          <span class="tnum"><b>$497</b></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE WALL -->
+  <section class="wall reveal">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Sound familiar?</p>
+        <h2>You sit down to post, and you hit a wall.</h2>
+        <p class="lede muted">Reel or carousel? Educate or sell? What's the hook? So you post something random. Or you don't post at all. Here's what that really looks like.</p>
+      </div>
+      <div class="wall-list">
+        <div class="pain">
+          <h3>The blank-page wall</h3>
+          <p>You sit down to post and immediately hit a wall. Reel or carousel? Educate or sell? What's the hook? What's the caption? So you post something random — or you don't post at all.</p>
+        </div>
+        <div class="pain">
+          <h3>One job too many</h3>
+          <p>You're already working the chair, consulting, cleaning up, answering DMs, following up, managing bookings. Somewhere in there you're also supposed to be a content creator, videographer, editor, and copywriter.</p>
+        </div>
+        <div class="pain">
+          <h3>Views, not bookings</h3>
+          <p>You post. People watch. Nobody books. You can have thousands of views on a transformation Reel and still have empty chairs on Thursday.</p>
+        </div>
+        <div class="pain">
+          <h3>The wrong audience</h3>
+          <p>The people who follow you aren't always the people who pay you. Other stylists. People three states away. Tutorial-watchers who screenshot your technique and try it themselves at home.</p>
+        </div>
+        <div class="pain">
+          <h3>Beautiful — but it doesn't convert</h3>
+          <p>Your before-and-afters are gorgeous, and they still don't book, because nobody's told the client why it matters to <em>them</em>. They can see the hair. They can't see themselves in it.</p>
+        </div>
+        <div class="pain">
+          <h3>Camera freeze</h3>
+          <p>You freeze at the thought of being on camera — looking awkward, sounding unprofessional, becoming someone you're not. So the camera stays off, and so does your visibility.</p>
+        </div>
+        <div class="pain">
+          <h3>Sounds like everyone else</h3>
+          <p>Your profile says “healthy hair, custom color, making women feel beautiful.” So does every other stylist's. Nothing tells a potential client why <em>you</em>, specifically.</p>
+        </div>
+        <div class="pain">
+          <h3>Skilled isn't the same as safe</h3>
+          <p>Hair is a high-trust purchase, especially color and extensions. Your content proves you're skilled. It doesn't prove you're safe, communicative, or easy to work with — which is what's actually stopping a stranger from booking.</p>
+        </div>
+        <div class="pain">
+          <h3>Silence or the hard sell</h3>
+          <p>You swing between posting nothing and posting nothing but promotions, because you don't want to seem pushy. So most of your content asks for nothing — and gets nothing back.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE REAL PROBLEM -->
+  <section class="reveal">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The real problem</p>
+        <h2>Those aren't nine problems. They're symptoms of three.</h2>
+      </div>
+      <div class="roots-grid">
+        <div class="root">
+          <div class="idx">01</div>
+          <h3>Content Chaos</h3>
+          <p>You don't know what to post, so you overthink it or skip it entirely. And even when you do post, it's built from scratch every single time — which makes content feel like a second job stacked on the one that already exhausts you.</p>
+        </div>
+        <div class="root">
+          <div class="idx">02</div>
+          <h3>Conversion Failure</h3>
+          <p>Your content gets seen. It doesn't get booked. The wrong people show up, the right people scroll past, and nothing about your profile, your positioning, or your posts is turning a viewer into a client.</p>
+        </div>
+        <div class="root">
+          <div class="idx">03</div>
+          <h3>Execution Burnout</h3>
+          <p>Camera fear, selling fear, and sheer time pressure keep you inconsistent. You post in bursts, then disappear for weeks, then start the whole cycle over.</p>
+        </div>
+      </div>
+      <div class="roots-punch">
+        <p>Most advice treats these as a content problem. <em>Post more. Post better. Use this trending audio.</em></p>
+        <p>That's not it. You don't have a content problem — <span class="u-accent">you have a system problem.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE SHIFT -->
+  <section class="shift reveal">
+    <div class="wrap">
+      <p class="eyebrow">The shift</p>
+      <p class="shift-quote">This isn't a class on how to get <em>famous</em> on social media.</p>
+      <p class="shift-body">It's a class on how to get <strong>clients</strong> from social media. That's a different skill — and almost nobody teaches it to stylists. The Social Media Workshop is built to fix all three roots at once: a repeatable system that tells you exactly what to post <em>(no more decision fatigue)</em>, turns the work you're already doing behind the chair into content <em>(no more second job)</em>, and gives every post a clear job to do <em>(no more views without bookings)</em>.</p>
+      <p class="shift-tag">Two days. One system. Built for stylists, not influencers.</p>
+    </div>
+  </section>
+
+  <!-- OUTCOMES -->
+  <section id="included" class="reveal">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">What you'll walk away with</p>
+        <h2>Not a list of ideas. A system you'll actually keep using.</h2>
+      </div>
+      <div class="outcomes-grid">
+        <div class="outcome">
+          <div class="mark">✦</div>
+          <h3>A repeatable content system</h3>
+          <p>A small set of content categories you return to every week, so you're never starting from a blank page again.</p>
+          <div class="cats">
+            <span class="cat">Discovery</span><span class="cat">Authority</span><span class="cat">Trust</span><span class="cat">Proof</span><span class="cat">Conversion</span>
+          </div>
+        </div>
+        <div class="outcome">
+          <div class="mark">✦</div>
+          <h3>Your workday, turned into content</h3>
+          <p>One appointment. One consultation. One client reaction. Learn to pull weeks of usable content out of a single day behind the chair — instead of treating content like a separate task on top of your real job.</p>
+        </div>
+        <div class="outcome">
+          <div class="mark">✦</div>
+          <h3>A profile that filters clients</h3>
+          <p>Speak directly to your ideal client so they see themselves in your work — while the tire-kickers, out-of-area followers, and bargain-hunters scroll right past.</p>
+        </div>
+        <div class="outcome">
+          <div class="mark">✦</div>
+          <h3>A camera-optional content style</h3>
+          <p>Voiceovers, client footage, hands-only demos, myth-vs-fact posts. You don't have to become a talking-head influencer to be consistent — leave with a format that fits how you actually want to show up.</p>
+        </div>
+        <div class="outcome">
+          <div class="mark">✦</div>
+          <h3>Language that makes you the obvious choice</h3>
+          <p>A clear answer to “why you, specifically,” so your profile stops sounding like every other stylist's and starts sounding like <em>the</em> stylist for a very specific client.</p>
+        </div>
+        <div class="outcome">
+          <div class="mark">✦</div>
+          <h3>Trust built before they sit in your chair</h3>
+          <p>Learn to show the parts of your process that make hair services — especially color and extensions — feel safe to book, not just skilled.</p>
+        </div>
+        <div class="outcome">
+          <div class="mark">✦</div>
+          <h3>Calls to action you'll actually use</h3>
+          <p>No more choosing between silence and constant selling. Leave with a spectrum of low-pressure asks that move people toward booking without feeling pushy.</p>
+        </div>
+        <div class="outcome">
+          <div class="mark">✦</div>
+          <h3>A workbook &amp; templates that outlast the room</h3>
+          <p>So this isn't just two days of good ideas — it's something you can open back up every week when you sit down to plan content.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO IT'S FOR -->
+  <section class="fit reveal">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Who this is for</p>
+        <h2>Built for stylists who'd rather build a business than a following.</h2>
+      </div>
+      <div class="fit-grid">
+        <div class="fit-col yes">
+          <h3><span aria-hidden="true">✓</span> This is for you if…</h3>
+          <ul>
+            <li><span class="ic" aria-hidden="true">✓</span><span>You're a stylist or salon owner who knows social media should be bringing you clients — and it isn't.</span></li>
+            <li><span class="ic" aria-hidden="true">✓</span><span>You post sometimes, post inconsistently, or haven't posted in months because you don't know where to start.</span></li>
+            <li><span class="ic" aria-hidden="true">✓</span><span>You've got the talent and the results. Your online presence just doesn't reflect it.</span></li>
+            <li><span class="ic" aria-hidden="true">✓</span><span>You're tired of spending more energy worrying about what to post than doing the work you're good at.</span></li>
+            <li><span class="ic" aria-hidden="true">✓</span><span>You want a repeatable plan — not another list of trends that expires in two weeks.</span></li>
+            <li><span class="ic" aria-hidden="true">✓</span><span>You'd rather build a business than build a following.</span></li>
+          </ul>
+        </div>
+        <div class="fit-col no">
+          <h3><span aria-hidden="true">—</span> This is not for you if…</h3>
+          <ul>
+            <li><span class="ic" aria-hidden="true">×</span><span>You're looking to go viral, get famous, or grow a huge personal brand. That's not what this teaches.</span></li>
+            <li><span class="ic" aria-hidden="true">×</span><span>You want someone to hand you a script for “influencer energy.” We build a system around who you actually are — not a persona.</span></li>
+            <li><span class="ic" aria-hidden="true">×</span><span>You're already fully booked with a content system that's working. (If that's you, congratulations — and why are you reading this?)</span></li>
+            <li><span class="ic" aria-hidden="true">×</span><span>You want theory with no plan for execution. This workshop is built to leave with something you'll actually use.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFER / REGISTER -->
+  <section id="register" class="reveal">
+    <div class="wrap">
+      <div class="offer-card">
+        <div class="offer-top">
+          <div>
+            <p class="eyebrow">The Social Media Workshop</p>
+            <p class="offer-title">A 2-day, hands-on workshop for stylists done guessing what to post.</p>
+            <p class="offer-sub">Ready to build a system that actually books clients — built around your real workday, not a list of trends.</p>
+            <div class="included">
+              <h4>What's included</h4>
+              <ul>
+                <li><span class="ic" aria-hidden="true">✦</span><span>2 full days of live instruction — in person or virtual</span></li>
+                <li><span class="ic" aria-hidden="true">✦</span><span>A workbook to work through in real time and keep using after</span></li>
+                <li><span class="ic" aria-hidden="true">✦</span><span>Templates you can start using the week you get home</span></li>
+                <li><span class="ic" aria-hidden="true">✦</span><span>A repeatable content system built around your real workday</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="spec">
+            <dl>
+              <div class="row">
+                <dt>When</dt>
+                <dd class="tnum">Nov 2–3<small>2026</small></dd>
+              </div>
+              <div class="row">
+                <dt>Where</dt>
+                <dd>Fort Smith, AR<small>In person, or live virtual from anywhere</small></dd>
+              </div>
+              <div class="row">
+                <dt>Investment</dt>
+                <dd class="price tnum">$497</dd>
+              </div>
+            </dl>
+            <a class="btn btn--lg" href="#register" data-checkout>Save My Spot</a>
+            <p class="paynote">Split it with Shop Pay or Affirm at checkout.</p>
+          </div>
+        </div>
+        <div class="scarcity">
+          <span class="tag">Seats capped</span>
+          <p>This is a hands-on, in-person-capacity-limited event, so seats for Fort Smith are capped — virtual seats are open. <b>There's no second workshop scheduled right now.</b> This will be the only Social Media Workshop this year, and we can't tell you when (or if) the next one will happen. If Nov 2–3 works for you, this is the one to book.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="reveal">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2>Questions, answered.</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>What if I can't attend in person?</summary>
+          <p class="faq-a">You'll attend virtually, live, right alongside the in-person classroom — asking questions and interacting in real time. We'll send you a digital workbook to follow along and keep afterward. The only thing you'll miss is the in-person camaraderie; everything else is the same experience.</p>
+        </details>
+        <details>
+          <summary>Is there a payment plan?</summary>
+          <p class="faq-a">There's no in-house payment plan, but you can use Shop Pay or Affirm at checkout if you'd like to split the cost.</p>
+        </details>
+        <details>
+          <summary>What if I can't make it after I register?</summary>
+          <p class="faq-a">You can switch to attending virtually instead, or we'll transfer your ticket to a future workshop.</p>
+        </details>
+        <details>
+          <summary>What if I'm a total beginner and barely post at all?</summary>
+          <p class="faq-a">Even better. You don't have any bad habits to undo — you're building the system right the first time instead of fixing one later.</p>
+        </details>
+        <details>
+          <summary>What if I'm not really on social media right now?</summary>
+          <p class="faq-a">This works whether you're starting from zero or from a following that isn't converting. You'll leave with the same system either way: what to post, how to turn your workday into content, and how to move the right people toward booking. Not being active yet just means you're building on a clean slate.</p>
+        </details>
+        <details>
+          <summary>Who is this for — stylists or salon owners?</summary>
+          <p class="faq-a">Both. Stylists use this to build their own client-attraction system. Salon owners use it to grow their own presence and help their team stop struggling with social media too.</p>
+        </details>
+        <details>
+          <summary>What do I actually leave with?</summary>
+          <p class="faq-a">A repeatable system for what to post, how to turn your everyday work into content, and how to move people from viewer to booked client — plus a workbook and templates to keep using long after the workshop ends.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final reveal">
+    <div class="wrap narrow">
+      <p class="eyebrow">One workshop. This year only.</p>
+      <h2>Stop guessing what to post. Build the system that books your chair.</h2>
+      <p>Two days. One system. Built for stylists, not influencers. Fort Smith seats are capped — virtual seats are open.</p>
+      <a class="btn btn--lg" href="#register">Save My Spot — Nov 2–3, 2026</a>
+      <div class="trust">
+        <span><b>2-Day Workshop</b></span><span class="dot"></span>
+        <span>Fort Smith, AR + Virtual</span><span class="dot"></span>
+        <span class="tnum"><b>$497</b></span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#top">Harper <span>Ellis</span><small>Hair · Education</small></a>
+    <p>© 2026 Harper Ellis. The Social Media Workshop.</p>
+  </div>
+</footer>
+
+<script>
+  // Theme toggle — respects OS, remembers within session, updates the icon.
+  (function(){
+    var root=document.documentElement, btn=document.getElementById('theme-toggle');
+    function apply(t){root.setAttribute('data-theme',t);btn.textContent=(t==='dark'?'☀':'☾');
+      btn.setAttribute('aria-label', t==='dark'?'Switch to light theme':'Switch to dark theme');}
+    var prefersDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+    apply(prefersDark?'dark':'light');
+    btn.addEventListener('click',function(){
+      apply(root.getAttribute('data-theme')==='dark'?'light':'dark');
+    });
+  })();
+
+  // Header border on scroll
+  (function(){
+    var h=document.getElementById('site-header');
+    var onScroll=function(){h.classList.toggle('scrolled',window.scrollY>8);};
+    onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+  })();
+
+  // Scroll reveal
+  (function(){
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var els=[].slice.call(document.querySelectorAll('.reveal'));
+    if(reduce||!('IntersectionObserver'in window)){els.forEach(function(e){e.classList.add('in');});return;}
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+    },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    els.forEach(function(e){io.observe(e);});
+  })();
+
+  // Checkout placeholder — wire this to your Shopify / booking link.
+  (function(){
+    var b=document.querySelector('[data-checkout]');
+    if(b)b.addEventListener('click',function(ev){/* Replace href with your real checkout URL */});
+  })();
+</script>
+</body>
+</html>
